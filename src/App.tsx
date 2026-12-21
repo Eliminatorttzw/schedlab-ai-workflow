@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Dices } from 'lucide-react';
 import { runSimulation } from './core/algorithms';
 import { summarizeComparison } from './core/compare';
-import { generateSeededWorkload, getPresetById } from './core/presets';
+import { generateSeededWorkload, getPresetById, PRESET_WORKLOADS } from './core/presets';
 import { decodeWorkload, encodeWorkload } from './core/share';
 import type { ProcessSpec, SchedulerOptions } from './core/types';
 import { ControlDeck } from './components/ControlDeck';
@@ -288,6 +289,64 @@ export default function App() {
               onSpeedChange={setSpeedMs}
             />
 
+            {/* Shared Full-Width Workload Preset Bar so Track A & Track B align horizontally */}
+            <section
+              className="flex flex-wrap items-center justify-between gap-2 border px-4 py-2.5"
+              style={{
+                backgroundColor: 'var(--surface-card)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span
+                  className="font-mono-num mr-1 text-[10px] font-semibold tracking-[0.14em] uppercase"
+                  style={{ color: 'var(--ink-muted)' }}
+                >
+                  SHARED PRESETS
+                </span>
+                {PRESET_WORKLOADS.map((preset) => {
+                  const isSelected = activePresetId === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => handleSelectPreset(preset.id)}
+                      className="cursor-pointer border px-2.5 py-1 text-xs font-medium"
+                      style={
+                        isSelected
+                          ? {
+                              backgroundColor: 'var(--surface-inverse)',
+                              color: 'var(--ink-inverse)',
+                              borderColor: 'var(--surface-inverse)',
+                            }
+                          : {
+                              backgroundColor: 'var(--surface-bone)',
+                              color: 'var(--ink-primary)',
+                              borderColor: 'var(--border-subtle)',
+                            }
+                      }
+                    >
+                      {preset.name}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleGenerateSeeded}
+                className="font-mono-num flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[11px] font-semibold hover:opacity-90"
+                style={{
+                  backgroundColor: 'var(--surface-paper)',
+                  borderColor: 'var(--border-strong)',
+                  color: 'var(--ink-primary)',
+                }}
+              >
+                <Dices className="h-3.5 w-3.5" strokeWidth={1.85} />
+                <span>随机种子 #{seed}</span>
+              </button>
+            </section>
+
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="flex flex-col gap-3">
                 <ControlDeck
@@ -295,7 +354,6 @@ export default function App() {
                   options={leftOptions}
                   onOptionsChange={setLeftOptions}
                   activePresetId={activePresetId}
-                  onSelectPreset={handleSelectPreset}
                   compact={true}
                 />
                 <GanttOscilloscope
@@ -318,8 +376,6 @@ export default function App() {
                   options={rightOptions}
                   onOptionsChange={setRightOptions}
                   activePresetId={activePresetId}
-                  seed={seed}
-                  onGenerateSeeded={handleGenerateSeeded}
                   compact={true}
                 />
                 <GanttOscilloscope
