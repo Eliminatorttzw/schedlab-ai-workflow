@@ -55,6 +55,17 @@ export function NotchMetricsGrid({ result }: NotchMetricsGridProps) {
 
   return (
     <section aria-label="调度性能指标">
+      <div className="mb-2 flex items-center justify-between">
+        <span
+          className="font-mono-num text-[11px] font-semibold tracking-[0.14em] uppercase"
+          style={{ color: 'var(--ink-muted)' }}
+        >
+          03 · TELEMETRY PERFORMANCE METRICS
+        </span>
+        <span className="font-mono-num text-[10px] uppercase" style={{ color: 'var(--ink-muted)' }}>
+          ALL VALUES TABULAR-NUMS
+        </span>
+      </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {items.map((item) => (
           <article

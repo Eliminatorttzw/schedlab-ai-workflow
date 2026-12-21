@@ -204,9 +204,9 @@ export function ControlDeck({
                   style={
                     isSelected
                       ? {
-                          backgroundColor: 'var(--surface-dark)',
-                          color: 'var(--ink-light)',
-                          borderColor: 'var(--surface-dark)',
+                          backgroundColor: 'var(--surface-inverse)',
+                          color: 'var(--ink-inverse)',
+                          borderColor: 'var(--surface-inverse)',
                         }
                       : {
                           backgroundColor: 'var(--surface-bone)',

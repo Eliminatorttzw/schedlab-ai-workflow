@@ -80,7 +80,7 @@ export function HeaderBar({
             onClick={() => onModeChange('single')}
             className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors"
             style={{
-              color: mode === 'single' ? 'var(--ink-light)' : 'var(--ink-primary)',
+              color: mode === 'single' ? 'var(--ink-inverse)' : 'var(--ink-primary)',
             }}
           >
             {mode === 'single' && (
@@ -88,7 +88,7 @@ export function HeaderBar({
                 layoutId="mode-indicator"
                 transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                 className="absolute inset-0 rounded-xs"
-                style={{ backgroundColor: 'var(--surface-dark)' }}
+                style={{ backgroundColor: 'var(--surface-inverse)' }}
               />
             )}
             <SlidersHorizontal className="relative z-10 h-3.5 w-3.5" strokeWidth={1.85} />
@@ -103,7 +103,7 @@ export function HeaderBar({
               onClick={() => onModeChange('compare')}
               className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors"
               style={{
-                color: mode === 'compare' ? 'var(--ink-light)' : 'var(--ink-primary)',
+                color: mode === 'compare' ? 'var(--ink-inverse)' : 'var(--ink-primary)',
               }}
             >
               {mode === 'compare' && (
@@ -111,7 +111,7 @@ export function HeaderBar({
                   layoutId="mode-indicator"
                   transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                   className="absolute inset-0 rounded-xs"
-                  style={{ backgroundColor: 'var(--surface-dark)' }}
+                  style={{ backgroundColor: 'var(--surface-inverse)' }}
                 />
               )}
               <Columns2 className="relative z-10 h-3.5 w-3.5" strokeWidth={1.85} />
@@ -125,7 +125,7 @@ export function HeaderBar({
           <button
             type="button"
             onClick={onTogglePalette}
-            aria-label="切换编辑配色方案"
+            aria-label="切换主题配色方案"
             className="font-mono-num flex h-9 cursor-pointer items-center gap-1.5 rounded border px-2.5 text-[11px] font-semibold tracking-wider uppercase transition-colors hover:opacity-90"
             style={{
               backgroundColor: 'var(--surface-paper)',

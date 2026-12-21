@@ -96,9 +96,9 @@ export function WorkloadTable({ processes, metrics, onChange }: WorkloadTablePro
           disabled={processes.length >= MAX_PROCESSES}
           className="font-mono-num flex cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-xs font-bold uppercase transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
           style={{
-            backgroundColor: 'var(--surface-dark)',
-            color: 'var(--ink-light)',
-            borderColor: 'var(--surface-dark)',
+            backgroundColor: 'var(--surface-inverse)',
+            color: 'var(--ink-inverse)',
+            borderColor: 'var(--surface-inverse)',
           }}
         >
           <Plus className="h-3.5 w-3.5" />

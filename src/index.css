@@ -10,6 +10,8 @@
   --surface-dark: #222222;
   --surface-mid: #303841;
   --surface-obsidian: #111111;
+  --surface-inverse: #222222;
+  --ink-inverse: #faf3e1;
 
   --ink-primary: #1e1e1e;
   --ink-secondary: #434343;
@@ -40,6 +42,8 @@
   --surface-dark: #0b132b;
   --surface-mid: #1c2541;
   --surface-obsidian: #070b17;
+  --surface-inverse: #0b132b;
+  --ink-inverse: #edf2f7;
 
   --ink-primary: #0b132b;
   --ink-secondary: #283855;
@@ -66,6 +70,8 @@
   --surface-dark: #111111;
   --surface-mid: #2a2f35;
   --surface-obsidian: #0b0b0b;
+  --surface-inverse: #faf3e1;
+  --ink-inverse: #171717;
 
   --ink-primary: #faf3e1;
   --ink-secondary: #dcd3be;
@@ -91,6 +97,8 @@
   --surface-dark: #060a14;
   --surface-mid: #1c2541;
   --surface-obsidian: #04070e;
+  --surface-inverse: #edf2f7;
+  --ink-inverse: #080e1d;
 
   --ink-primary: #edf2f7;
   --ink-secondary: #cbd5e1;

@@ -159,21 +159,40 @@ export function GanttOscilloscope({
                 onMouseLeave={() => setHoveredSlice(null)}
                 style={{
                   width: `${widthPct}%`,
-                  backgroundColor: visual ? visual.bg : 'transparent',
-                  color: visual ? visual.text : 'var(--ink-light-muted)',
-                  opacity: isFuture ? 0.24 : isCurrent ? 1 : isPast ? 0.92 : 1,
-                  borderRight: '1px solid rgba(0, 0, 0, 0.35)',
+                  backgroundColor: isFuture
+                    ? 'rgba(255, 255, 255, 0.04)'
+                    : visual
+                      ? visual.bg
+                      : 'transparent',
+                  color: isFuture
+                    ? 'var(--ink-light)'
+                    : visual
+                      ? visual.text
+                      : 'var(--ink-light-muted)',
+                  borderRight: '1px solid rgba(0, 0, 0, 0.45)',
+                  boxShadow:
+                    isFuture && visual
+                      ? `inset 0 3px 0 ${visual.dot}, inset 0 0 0 1px rgba(255, 255, 255, 0.14)`
+                      : isCurrent
+                        ? 'inset 0 0 0 2px #ffffff'
+                        : undefined,
                 }}
-                className={`relative flex h-full cursor-pointer flex-col items-center justify-center overflow-hidden px-0.5 text-center transition-opacity ${
+                className={`relative flex h-full cursor-pointer flex-col items-center justify-center overflow-hidden px-0.5 text-center transition-colors ${
                   visual ? '' : 'idle-hatch'
                 }`}
                 aria-label={`${slice.processId ?? 'CPU 空闲'} 时间段 ${slice.start} 到 ${slice.end}`}
               >
-                <span className="font-mono-num truncate text-xs font-bold leading-none">
+                <span
+                  className="font-mono-num truncate text-xs font-bold leading-none"
+                  style={isPast || isCurrent || !visual ? undefined : { opacity: 0.92 }}
+                >
                   {slice.processId ?? 'IDLE'}
                 </span>
                 {widthPct >= 5.5 && (
-                  <span className="font-mono-num mt-1 truncate text-[10px] font-medium opacity-80 leading-none">
+                  <span
+                    className="font-mono-num mt-1 truncate text-[10px] font-medium leading-none"
+                    style={{ opacity: isFuture ? 0.72 : 0.85 }}
+                  >
                     {slice.start}–{slice.end}
                   </span>
                 )}

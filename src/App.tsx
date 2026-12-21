@@ -36,11 +36,11 @@ export default function App() {
     root.classList.toggle('dark', darkMode);
   }, [palette, darkMode]);
 
-  // Clamp playhead when workload changes
+  // Preserve current inspection tick when tweaking options; only clamp if exceeds new makespan
   useEffect(() => {
-    setCurrentTick(result.makespan);
+    setCurrentTick((prev) => Math.min(prev, result.makespan));
     setIsPlaying(false);
-  }, [result.makespan, processes, options]);
+  }, [result.makespan]);
 
   // Playback timer
   useEffect(() => {
@@ -82,9 +82,14 @@ export default function App() {
 
   const handleSelectPreset = (presetId: string) => {
     const preset = getPresetById(presetId);
+    const nextProcesses = [...preset.processes];
+    const nextOptions = preset.recommendedRight;
+    const nextRes = runSimulation(nextProcesses, nextOptions);
     setActivePresetId(preset.id);
-    setProcesses([...preset.processes]);
-    setOptions(preset.recommendedRight);
+    setProcesses(nextProcesses);
+    setOptions(nextOptions);
+    setCurrentTick(nextRes.makespan);
+    setIsPlaying(false);
   };
 
   const handleGenerateSeeded = () => {

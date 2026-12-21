@@ -1,6 +1,6 @@
 # Global AI Collaboration Contract (`prompt_contract.md`)
 
-> 版本：`v1.0.0` · 适用仓库：`Eliminatorttzw/schedlab-ai-workflow`（SchedLab）
+> 版本：`v1.1.0` · 适用仓库：`Eliminatorttzw/schedlab-ai-workflow`（SchedLab）
 > 本文件是本项目的**全局可执行 AI 协作契约（Prompt as Contract）**，由根目录 `AGENTS.md` 与 `.cursorrules` 自动引导 AI 编程助手在每次架构讨论、代码生成、单元测试编写与重构前加载并严格遵守。
 
 ---
@@ -124,6 +124,8 @@ AI 在生成或修改代码时，必须逐条核查以下不可违背的不变�
    - 使用 Tailwind CSS v4 时必须在 `src/index.css` 顶层显式声明 `@custom-variant dark (&:where(.dark, .dark *));`。
    - 交互图标统一使用 `lucide-react`，禁止用 Emoji 替代功能图标；所有时间、等待指标、利用率与表内数字均应用 `tabular-nums` 等宽右对齐。
    - 浅色暖纸与深色碳黑/午夜蓝双主题下，正文与主 CTA 按钮对比度均须满足 WCAG ≥ 4.5:1。
+   - **反色控件独立语义 Token 契约（v1.1.0 新增）**：禁止将固定深色示波器容器变量 `--surface-dark` 复用于选中态按钮或 `+ ADD PROCESS` 等需随明暗主题翻转的高对比控件；必须使用独立语义变量 `--surface-inverse` / `--ink-inverse`，确保深色模式下选中态依然具备高对比度。
+   - **未来甘特切片零整块透明衰减契约（v1.1.0 新增）**：未执行时间片严禁对包含文字的 `<button>` 容器直接施加低 `opacity`（如 `opacity: 0.24`），应改用深底 + 顶边彩色进度条 + 高对比浅色文字，确保任意 Tick 下均清晰可读；且调整策略参数时须保留当前观测 Tick（仅在超出新 `makespan` 时钳位）。
 
 ---
 
@@ -145,3 +147,4 @@ AI 在生成或修改代码时，必须逐条核查以下不可违背的不变�
 | 版本 | 日期 | 关联 Issue / PR / Commit | 变更说明（上下文工程演进） |
 | :--- | :--- | :--- | :--- |
 | `v1.0.0` | 2026-12-21 | Issue #1 / `chore/workflow-and-ci` | 初始化全局 AI 协作契约、五阶段人机边界、SchedLab 核心 TypeScript Schema 与 6 项调度/工程不变量 |
+| `v1.1.0` | 2026-12-21 | Issue #3 / `feat/schedlab-ui` | 真机浏览器巡检捕获深色模式 `--surface-dark` 语义混用导致选中预设对比度塌陷、未来甘特切片整块 `opacity: 0.24` 变灰以及调整 Aging 时游标强行跳回末尾 3 项偏差；引入 `--surface-inverse`/`--ink-inverse` 独立 Token、重构未来切片高亮样式并将两条约束固化入契约与回归单测 |
