@@ -78,7 +78,7 @@ export function HeaderBar({
             role="tab"
             aria-selected={mode === 'single'}
             onClick={() => onModeChange('single')}
-            className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors"
+            className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
             style={{
               color: mode === 'single' ? 'var(--ink-inverse)' : 'var(--ink-primary)',
             }}
@@ -101,7 +101,7 @@ export function HeaderBar({
               role="tab"
               aria-selected={mode === 'compare'}
               onClick={() => onModeChange('compare')}
-              className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors"
+              className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
               style={{
                 color: mode === 'compare' ? 'var(--ink-inverse)' : 'var(--ink-primary)',
               }}
@@ -126,7 +126,7 @@ export function HeaderBar({
             type="button"
             onClick={onTogglePalette}
             aria-label="切换主题配色方案"
-            className="font-mono-num flex h-9 cursor-pointer items-center gap-1.5 rounded border px-2.5 text-[11px] font-semibold tracking-wider uppercase transition-colors hover:opacity-90"
+            className="font-mono-num flex h-9 cursor-pointer items-center gap-1.5 rounded border px-2.5 text-[11px] font-semibold tracking-wider uppercase hover:opacity-90"
             style={{
               backgroundColor: 'var(--surface-paper)',
               borderColor: 'var(--border-strong)',
@@ -143,7 +143,7 @@ export function HeaderBar({
             type="button"
             onClick={onToggleDark}
             aria-label={darkMode ? '切换浅色暖纸主题' : '切换深色碳黑主题'}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded border transition-colors hover:opacity-90"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded border hover:opacity-90"
             style={{
               backgroundColor: 'var(--surface-paper)',
               borderColor: 'var(--border-strong)',

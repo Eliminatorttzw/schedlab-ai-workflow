@@ -72,7 +72,7 @@ export function ControlDeck({
                 role="radio"
                 aria-checked={active}
                 onClick={() => onOptionsChange({ ...options, algorithm: alg })}
-                className="font-mono-num cursor-pointer border px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors"
+                className="font-mono-num cursor-pointer border px-3 py-1.5 text-xs font-bold tracking-wider uppercase"
                 style={
                   active
                     ? {
@@ -200,7 +200,7 @@ export function ControlDeck({
                   key={preset.id}
                   type="button"
                   onClick={() => onSelectPreset(preset.id)}
-                  className="cursor-pointer border px-2.5 py-1 text-xs font-medium transition-colors"
+                  className="cursor-pointer border px-2.5 py-1 text-xs font-medium"
                   style={
                     isSelected
                       ? {
@@ -225,7 +225,7 @@ export function ControlDeck({
             <button
               type="button"
               onClick={onGenerateSeeded}
-              className="font-mono-num flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:opacity-90"
+              className="font-mono-num flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[11px] font-semibold hover:opacity-90"
               style={{
                 backgroundColor: 'var(--surface-paper)',
                 borderColor: 'var(--border-strong)',
