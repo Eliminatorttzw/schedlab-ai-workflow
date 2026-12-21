@@ -1,0 +1,10 @@
+# Cursor / AI Assistant Global Rules (.cursorrules)
+# This file mirrors AGENTS.md and enforces prompt_contract.md as the single source of truth.
+
+1. Always read `prompt_contract.md` and `docs/prototype/DESIGN.md` before generating or modifying code.
+2. Enforce strict architectural isolation: `src/core/**` must stay 100% pure TypeScript with zero React, DOM, or browser global dependencies.
+3. UI components in `src/components/**` must delegate all scheduling simulation and metric calculations to `src/core/algorithms/index.ts` and `src/core/compare.ts`.
+4. Never use emojis as UI icons; use `lucide-react`. Always format telemetry and table metrics with `tabular-nums`.
+5. Keep Tailwind CSS v4 `@custom-variant dark (&:where(.dark, .dark *));` at the top of `src/index.css`.
+6. Follow Conventional Commits (`feat|fix|docs|test|ci|chore|refactor`) and run `npm run check` before pushing any branch.
+7. Include an explicit AI contribution ratio breakdown and `Closes #<issue>` link in every Pull Request description.
