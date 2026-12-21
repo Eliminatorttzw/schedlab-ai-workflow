@@ -1,0 +1,43 @@
+name: Structured Requirement Contract
+description: 使用契约化模板（Schema + Given-When-Then）提交新需求或特性任务
+title: "[Contract] "
+labels: ["contract"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: 1. 需求背景与目标
+      description: 简明说明要解决的问题以及本次不在范围内的边界。
+      placeholder: 清晰描述核心目标与非目标...
+    validations:
+      required: true
+  - type: textarea
+    id: schema
+    attributes:
+      label: 2. 输入 / 输出与 Schema 契约
+      description: 给出 AI 可直接消费的接口签名、数据结构或交付物清单。
+      placeholder: |
+        ```ts
+        // 定义关键接口或文件产出契约
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 3. Given-When-Then 验收标准
+      description: 至少列出 2 条可自动化验证的验收场景。
+      placeholder: |
+        - **Given** 前置状态
+          **When** 触发动作
+          **Then** 预期可验证结果
+    validations:
+      required: true
+  - type: textarea
+    id: guardrails
+    attributes:
+      label: 4. AI 边界与禁区
+      description: 明确不可触碰的架构分层、依赖约束或安全红线。
+      placeholder: 例如：src/core 不得引入 React 或 DOM API...
+    validations:
+      required: false

@@ -1,0 +1,76 @@
+name: CI Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  commit-convention:
+    name: Conventional Commits Check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate PR title and commit messages
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          PATTERN='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
+          echo "Checking PR title: $PR_TITLE"
+          if ! [[ "$PR_TITLE" =~ $PATTERN ]]; then
+            echo "::error::PR title does not follow Conventional Commits: $PR_TITLE"
+            exit 1
+          fi
+          echo "Checking commits in $BASE_SHA..$HEAD_SHA"
+          while IFS= read -r line; do
+            hash="${line%% *}"
+            subject="${line#* }"
+            if [[ "$subject" =~ ^Merge\  ]]; then
+              echo "  [SKIP] $hash $subject"
+              continue
+            fi
+            if ! [[ "$subject" =~ $PATTERN ]]; then
+              echo "::error::Commit $hash violates Conventional Commits: $subject"
+              exit 1
+            fi
+            echo "  [OK]   $hash $subject"
+          done < <(git log --format='%h %s' "${BASE_SHA}..${HEAD_SHA}")
+
+  quality-gate:
+    name: Typecheck, Lint, Unit Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npm run typecheck
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Run Vitest unit tests with coverage
+        run: npm run test:coverage
+
+      - name: Production build check
+        run: npm run build
