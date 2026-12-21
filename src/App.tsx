@@ -1,31 +1,73 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { runSimulation } from './core/algorithms';
+import { summarizeComparison } from './core/compare';
 import { generateSeededWorkload, getPresetById } from './core/presets';
+import { decodeWorkload, encodeWorkload } from './core/share';
 import type { ProcessSpec, SchedulerOptions } from './core/types';
 import { ControlDeck } from './components/ControlDeck';
 import { GanttOscilloscope } from './components/GanttOscilloscope';
 import { HeaderBar, type PaletteId, type WorkspaceMode } from './components/HeaderBar';
 import { NotchMetricsGrid } from './components/NotchMetricsGrid';
+import { RaceCompareBanner } from './components/RaceCompareBanner';
 import { WorkloadTable } from './components/WorkloadTable';
 
-export default function App() {
+function loadInitialState() {
   const defaultPreset = getPresetById('convoy');
+  const hash = typeof window !== 'undefined' ? window.location.hash : '';
+  const decoded = hash ? decodeWorkload(hash) : null;
+
+  if (decoded) {
+    return {
+      presetId: null as string | null,
+      processes: decoded.processes,
+      primaryOptions: decoded.options ?? defaultPreset.recommendedRight,
+      leftOptions: defaultPreset.recommendedLeft,
+      rightOptions: decoded.options ?? defaultPreset.recommendedRight,
+    };
+  }
+
+  return {
+    presetId: defaultPreset.id as string | null,
+    processes: [...defaultPreset.processes],
+    primaryOptions: defaultPreset.recommendedRight,
+    leftOptions: defaultPreset.recommendedLeft,
+    rightOptions: defaultPreset.recommendedRight,
+  };
+}
+
+export default function App() {
+  const initial = useMemo(() => loadInitialState(), []);
+
   const [mode, setMode] = useState<WorkspaceMode>('single');
   const [palette, setPalette] = useState<PaletteId>('swiss-vermilion');
   const [darkMode, setDarkMode] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const [activePresetId, setActivePresetId] = useState<string | null>(defaultPreset.id);
+  const [activePresetId, setActivePresetId] = useState<string | null>(initial.presetId);
   const [seed, setSeed] = useState<number>(2026);
-  const [processes, setProcesses] = useState<ProcessSpec[]>([...defaultPreset.processes]);
-  const [options, setOptions] = useState<SchedulerOptions>({
-    algorithm: 'srtf',
-    quantum: 2,
-    preemptive: true,
-    agingInterval: 0,
-  });
+  const [processes, setProcesses] = useState<ProcessSpec[]>(initial.processes);
 
-  const result = useMemo(() => runSimulation(processes, options), [processes, options]);
-  const [currentTick, setCurrentTick] = useState<number>(() => result.makespan);
+  const [options, setOptions] = useState<SchedulerOptions>(initial.primaryOptions);
+  const [leftOptions, setLeftOptions] = useState<SchedulerOptions>(initial.leftOptions);
+  const [rightOptions, setRightOptions] = useState<SchedulerOptions>(initial.rightOptions);
+
+  const singleResult = useMemo(() => runSimulation(processes, options), [processes, options]);
+  const leftResult = useMemo(() => runSimulation(processes, leftOptions), [processes, leftOptions]);
+  const rightResult = useMemo(
+    () => runSimulation(processes, rightOptions),
+    [processes, rightOptions],
+  );
+  const compareSummary = useMemo(
+    () => summarizeComparison(leftResult, rightResult),
+    [leftResult, rightResult],
+  );
+
+  const activeMaxTick =
+    mode === 'compare'
+      ? Math.max(leftResult.makespan, rightResult.makespan)
+      : singleResult.makespan;
+
+  const [currentTick, setCurrentTick] = useState<number>(() => singleResult.makespan);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speedMs, setSpeedMs] = useState(520);
 
@@ -36,26 +78,45 @@ export default function App() {
     root.classList.toggle('dark', darkMode);
   }, [palette, darkMode]);
 
+  // Listen to same-tab URL hash changes (#workload=...)
+  useEffect(() => {
+    const onHashChange = () => {
+      const decoded = decodeWorkload(window.location.hash);
+      if (!decoded) return;
+      setActivePresetId(null);
+      setProcesses(decoded.processes);
+      if (decoded.options) {
+        setOptions(decoded.options);
+        setRightOptions(decoded.options);
+      }
+      const nextSim = runSimulation(decoded.processes, decoded.options ?? options);
+      setCurrentTick(nextSim.makespan);
+      setIsPlaying(false);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [options]);
+
   // Preserve current inspection tick when tweaking options; only clamp if exceeds new makespan
   useEffect(() => {
-    setCurrentTick((prev) => Math.min(prev, result.makespan));
+    setCurrentTick((prev) => Math.min(prev, activeMaxTick));
     setIsPlaying(false);
-  }, [result.makespan]);
+  }, [activeMaxTick]);
 
   // Playback timer
   useEffect(() => {
     if (!isPlaying) return;
     const timer = window.setInterval(() => {
       setCurrentTick((prev) => {
-        if (prev >= result.makespan) {
+        if (prev >= activeMaxTick) {
           setIsPlaying(false);
-          return result.makespan;
+          return activeMaxTick;
         }
         return prev + 1;
       });
     }, speedMs);
     return () => window.clearInterval(timer);
-  }, [isPlaying, speedMs, result.makespan]);
+  }, [isPlaying, speedMs, activeMaxTick]);
 
   // Keyboard shortcuts: Space / Left / Right
   useEffect(() => {
@@ -64,12 +125,12 @@ export default function App() {
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
       if (e.code === 'Space') {
         e.preventDefault();
-        setCurrentTick((prev) => (prev >= result.makespan ? 0 : prev));
+        setCurrentTick((prev) => (prev >= activeMaxTick ? 0 : prev));
         setIsPlaying((playing) => !playing);
       } else if (e.code === 'ArrowRight') {
         e.preventDefault();
         setIsPlaying(false);
-        setCurrentTick((prev) => Math.min(result.makespan, prev + 1));
+        setCurrentTick((prev) => Math.min(activeMaxTick, prev + 1));
       } else if (e.code === 'ArrowLeft') {
         e.preventDefault();
         setIsPlaying(false);
@@ -78,46 +139,75 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [result.makespan]);
+  }, [activeMaxTick]);
 
   const handleSelectPreset = (presetId: string) => {
     const preset = getPresetById(presetId);
     const nextProcesses = [...preset.processes];
-    const nextOptions = preset.recommendedRight;
-    const nextRes = runSimulation(nextProcesses, nextOptions);
     setActivePresetId(preset.id);
     setProcesses(nextProcesses);
-    setOptions(nextOptions);
-    setCurrentTick(nextRes.makespan);
+    setOptions(preset.recommendedRight);
+    setLeftOptions(preset.recommendedLeft);
+    setRightOptions(preset.recommendedRight);
+    const nextMax =
+      mode === 'compare'
+        ? Math.max(
+            runSimulation(nextProcesses, preset.recommendedLeft).makespan,
+            runSimulation(nextProcesses, preset.recommendedRight).makespan,
+          )
+        : runSimulation(nextProcesses, preset.recommendedRight).makespan;
+    setCurrentTick(nextMax);
     setIsPlaying(false);
   };
 
   const handleGenerateSeeded = () => {
     const nextSeed = seed + 37;
+    const nextProcesses = generateSeededWorkload(nextSeed, 6);
     setSeed(nextSeed);
     setActivePresetId(null);
-    setProcesses(generateSeededWorkload(nextSeed, 6));
+    setProcesses(nextProcesses);
+    const nextSim = runSimulation(nextProcesses, mode === 'compare' ? rightOptions : options);
+    setCurrentTick(nextSim.makespan);
+    setIsPlaying(false);
   };
 
   const handleTogglePlay = () => {
-    if (!isPlaying && currentTick >= result.makespan) {
+    if (!isPlaying && currentTick >= activeMaxTick) {
       setCurrentTick(0);
     }
     setIsPlaying((prev) => !prev);
   };
 
+  const handleCopyShareLink = useCallback(() => {
+    const activeOpts = mode === 'compare' ? rightOptions : options;
+    const encoded = encodeWorkload(processes, activeOpts);
+    const nextHash = `#workload=${encoded}`;
+    window.history.replaceState(null, '', nextHash);
+    const fullUrl = `${window.location.origin}${window.location.pathname}${nextHash}`;
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(fullUrl).catch(() => {});
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  }, [mode, options, rightOptions, processes]);
+
   return (
     <div className="topo-backdrop min-h-screen">
       <HeaderBar
         mode={mode}
-        onModeChange={setMode}
+        onModeChange={(nextMode) => {
+          setMode(nextMode);
+          setIsPlaying(false);
+        }}
         palette={palette}
         onTogglePalette={() =>
           setPalette((p) => (p === 'swiss-vermilion' ? 'cyber-cyan' : 'swiss-vermilion'))
         }
         darkMode={darkMode}
         onToggleDark={() => setDarkMode((d) => !d)}
-        compareAvailable={false}
+        onCopyShareLink={handleCopyShareLink}
+        copied={copied}
+        compareAvailable={true}
       />
 
       <main className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6">
@@ -153,34 +243,105 @@ export default function App() {
           </p>
         </div>
 
-        <ControlDeck
-          options={options}
-          onOptionsChange={setOptions}
-          activePresetId={activePresetId}
-          onSelectPreset={handleSelectPreset}
-          seed={seed}
-          onGenerateSeeded={handleGenerateSeeded}
-        />
+        {mode === 'single' ? (
+          <>
+            <ControlDeck
+              options={options}
+              onOptionsChange={setOptions}
+              activePresetId={activePresetId}
+              onSelectPreset={handleSelectPreset}
+              seed={seed}
+              onGenerateSeeded={handleGenerateSeeded}
+            />
 
-        <GanttOscilloscope
-          processes={processes}
-          result={result}
-          currentTick={currentTick}
-          onTickChange={(t) => {
-            setIsPlaying(false);
-            setCurrentTick(t);
-          }}
-          isPlaying={isPlaying}
-          onTogglePlay={handleTogglePlay}
-          speedMs={speedMs}
-          onSpeedChange={setSpeedMs}
-        />
+            <GanttOscilloscope
+              processes={processes}
+              result={singleResult}
+              currentTick={currentTick}
+              onTickChange={(t) => {
+                setIsPlaying(false);
+                setCurrentTick(t);
+              }}
+              isPlaying={isPlaying}
+              onTogglePlay={handleTogglePlay}
+              speedMs={speedMs}
+              onSpeedChange={setSpeedMs}
+            />
 
-        <NotchMetricsGrid result={result} />
+            <NotchMetricsGrid result={singleResult} />
+          </>
+        ) : (
+          <>
+            <RaceCompareBanner
+              summary={compareSummary}
+              leftResult={leftResult}
+              rightResult={rightResult}
+              currentTick={currentTick}
+              maxTick={activeMaxTick}
+              onTickChange={(t) => {
+                setIsPlaying(false);
+                setCurrentTick(t);
+              }}
+              isPlaying={isPlaying}
+              onTogglePlay={handleTogglePlay}
+              speedMs={speedMs}
+              onSpeedChange={setSpeedMs}
+            />
+
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div className="flex flex-col gap-3">
+                <ControlDeck
+                  label="STRATEGY A · 基准策略"
+                  options={leftOptions}
+                  onOptionsChange={setLeftOptions}
+                  activePresetId={activePresetId}
+                  onSelectPreset={handleSelectPreset}
+                  compact={true}
+                />
+                <GanttOscilloscope
+                  title="TRACK A · BASELINE OSCILLOSCOPE"
+                  processes={processes}
+                  result={leftResult}
+                  currentTick={currentTick}
+                  maxTick={activeMaxTick}
+                  onTickChange={(t) => {
+                    setIsPlaying(false);
+                    setCurrentTick(t);
+                  }}
+                  showPlaybackBar={false}
+                />
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <ControlDeck
+                  label="STRATEGY B · 挑战策略"
+                  options={rightOptions}
+                  onOptionsChange={setRightOptions}
+                  activePresetId={activePresetId}
+                  seed={seed}
+                  onGenerateSeeded={handleGenerateSeeded}
+                  compact={true}
+                />
+                <GanttOscilloscope
+                  title="TRACK B · CHALLENGER OSCILLOSCOPE"
+                  processes={processes}
+                  result={rightResult}
+                  currentTick={currentTick}
+                  maxTick={activeMaxTick}
+                  onTickChange={(t) => {
+                    setIsPlaying(false);
+                    setCurrentTick(t);
+                  }}
+                  showPlaybackBar={false}
+                />
+              </div>
+            </div>
+          </>
+        )}
 
         <WorkloadTable
           processes={processes}
-          metrics={result.processMetrics}
+          metrics={mode === 'compare' ? rightResult.processMetrics : singleResult.processMetrics}
           onChange={(next) => {
             setActivePresetId(null);
             setProcesses(next);
