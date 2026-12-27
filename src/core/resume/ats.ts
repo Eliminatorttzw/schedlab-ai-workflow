@@ -197,10 +197,25 @@ export function auditResume(doc: ResumeDocument): AtsAuditReport {
     detail: lengthDetail,
   };
 
-  // 6. Technical keyword extraction (10 pts)
+  // 6. Technical keyword extraction (10 pts) — scan ONLY sanitized AST plain text (never rawMarkdown)
+  const sanitizedCorpusParts: string[] = [doc.name, doc.headline, ...doc.contacts];
+  for (const sec of doc.sections) {
+    sanitizedCorpusParts.push(sec.heading);
+    for (const entry of sec.entries) {
+      sanitizedCorpusParts.push(entry.title, entry.subtitle, entry.period);
+      for (const b of entry.bullets) {
+        sanitizedCorpusParts.push(tokensToPlainText(b));
+      }
+    }
+    for (const p of sec.paragraphs) {
+      sanitizedCorpusParts.push(tokensToPlainText(p));
+    }
+  }
+  const sanitizedCorpus = sanitizedCorpusParts.join(' ');
+
   const detectedKeywords: string[] = [];
   for (const kw of TECH_KEYWORD_CATALOG) {
-    if (kw.pattern.test(doc.rawMarkdown)) {
+    if (kw.pattern.test(sanitizedCorpus)) {
       detectedKeywords.push(kw.label);
     }
   }

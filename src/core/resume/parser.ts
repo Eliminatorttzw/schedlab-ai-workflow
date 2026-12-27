@@ -27,7 +27,9 @@ export function sanitizeHref(rawUrl: string): string | null {
  */
 export function parseInlineTokens(input: string): InlineToken[] {
   const tokens: InlineToken[] = [];
-  const pattern = /(\*\*([^*\n]+?)\*\*|`([^`\n]+?)`|\[([^\]\n]+?)\]\(([^)\n]+?)\))/g;
+  // Supports single-level balanced parentheses inside URLs (e.g. Wikipedia links or javascript:alert(1))
+  const pattern =
+    /(\*\*([^*\n]+?)\*\*|`([^`\n]+?)`|\[([^\]\n]+?)\]\(((?:[^()\n]|\([^()\n]*\))+)\))/g;
 
   let lastIndex = 0;
   let match: RegExpExecArray | null;

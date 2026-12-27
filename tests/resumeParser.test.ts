@@ -54,8 +54,22 @@ zhang@example.com | 138-0000-0000 | github.com/zhangsy
       '点击 [恶意链接](javascript:alert(1)) 以及 <script>alert("xss")</script>';
     const tokens = parseInlineTokens(unsafeLine);
     expect(tokens.every((t) => t.kind !== 'link')).toBe(true);
-    expect(tokens.map((t) => t.text).join('')).toContain('恶意链接');
-    expect(tokens.map((t) => t.text).join('')).toContain('<script>');
+    const rendered = tokens.map((t) => t.text).join('');
+    expect(rendered).toContain('恶意链接');
+    expect(rendered).not.toContain('恶意链接)');
+    expect(rendered).toContain('<script>');
+
+    // Balanced parentheses in safe URLs (e.g. Wikipedia) must still parse cleanly
+    const wikiTokens = parseInlineTokens(
+      '参考 [C语言](https://en.wikipedia.org/wiki/C_(programming_language))',
+    );
+    expect(
+      wikiTokens.some(
+        (t) =>
+          t.kind === 'link' &&
+          t.href === 'https://en.wikipedia.org/wiki/C_(programming_language)',
+      ),
+    ).toBe(true);
   });
 
   it('handles empty, whitespace-only, and headerless inputs gracefully without throwing', () => {

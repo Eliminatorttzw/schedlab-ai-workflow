@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "SchedLab — Interactive CPU process scheduling laboratory built with an AI-native software engineering workflow.",
+  "description": "FolioMark — Practical Markdown resume builder & ATS compliance workbench built with an AI-native software engineering workflow.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

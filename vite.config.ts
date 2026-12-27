@@ -11,6 +11,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/core/**/*.ts'],
+      exclude: ['src/core/**/index.ts'],
       reporter: ['text', 'lcov'],
     },
   },

@@ -1,6 +1,6 @@
 # Global AI Collaboration Contract (`prompt_contract.md`)
 
-> 版本：`v2.0.0` · 适用仓库：`Eliminatorttzw/schedlab-ai-workflow`（**FolioMark** — 开发者 Markdown 简历即时排版与 ATS 规范体检工作台）
+> 版本：`v2.1.0` · 适用仓库：`Eliminatorttzw/schedlab-ai-workflow`（**FolioMark** — 开发者 Markdown 简历即时排版与 ATS 规范体检工作台）
 > 本文件是本项目的**全局可执行 AI 协作契约（Prompt as Contract）**，由根目录 `AGENTS.md` 与 `.cursorrules` 自动引导 AI 编程助手在每次架构设计、代码生成、单元测试编写与重构前加载并严格遵守。
 
 ---
@@ -91,9 +91,10 @@ export interface AtsAuditReport {
 
 AI 在生成或修改代码时，必须逐条核查以下不可违背的不变量：
 
-1. **XSS 安全与协议白名单不变式**：
-   - `parseResumeMarkdown` 解析链接 `[text](url)` 时，仅允许 `https://`、`http://` 与 `mailto:` 协议；任何 `javascript:`、`data:` 或 `vbscript:` 链接必须降级为普通纯文本 `kind: 'text'`，绝不保留 `href`。
+1. **XSS 安全、括号平衡与清洗后语料不变式（v2.1.0 强化）**：
+   - `parseResumeMarkdown` 解析链接 `[text](url)` 时必须支持单层平衡括号（如 Wikipedia URL 或 `javascript:alert(1)`）防尾括号泄漏，仅允许 `https://`、`http://` 与 `mailto:` 协议；任何 `javascript:`、`data:` 或 `vbscript:` 链接必须降级为普通纯文本 `kind: 'text'`，绝不保留 `href`。
    - 原始 HTML 标签（如 `<script>`、`<img onerror=...>`）必须按纯文本字面量保留，不得被解释执行。
+   - **安全清洗与业务分析同源约束（v2.1.0 新增）**：`auditResume` 提取技术栈关键词时，严禁直接扫描未经清洗的 `doc.rawMarkdown`，必须仅扫描经解析器净化后的 AST 可见文本树，防止被拦截的 `javascript:` 恶意协议被误计入 `JavaScript` 技术技能。
 2. **结构化解析确定性与退化容错不变式**：
    - 面对空字符串、纯空白或无 `#` 标题的任意输入，`parseResumeMarkdown` 必须优雅返回合法 `ResumeDocument`（默认占位姓名、空分节数组、`wordCount === 0`），禁止抛出异常。
    - `### 主标题 | 副标题 | 时间区间` 严格按 `|` 拆分并修剪空白；缺省段优雅补空串。
@@ -129,3 +130,4 @@ AI 在生成或修改代码时，必须逐条核查以下不可违背的不变�
 | `v1.0.0` | 2026-12-21 | Issue #1 / PR #6 | 初始化五阶段 AI 原生工作流架构、全局契约、CI 正则校验与 Pages 部署流水线 |
 | `v1.1.0` | 2026-12-21 | Issue #3 / PR #8 | 真机巡检沉淀独立反色 Token（`--surface-inverse`/`--ink-inverse`）与回归单测守卫 |
 | `v2.0.0` | 2026-12-27 | Issue #12 / PR #16 | 将任务三验证载体升级为实际落地应用 **FolioMark（Markdown 简历即时排版与 ATS 体检工作台）**，重构领域 Schema 并确立 XSS 白名单、ATS 评分有界、A4 纯净打印与 URL 容错 6 项不变量 |
+| `v2.1.0` | 2026-12-27 | Issue #14 / PR #18 | 真机 XSS 与排版巡检捕获三项真实缺陷：Markdown 链接正则在 `javascript:alert(1)` 嵌套括号处泄漏尾 `)`、ATS 扫描原始 `rawMarkdown` 将被拦截的恶意协议误计为 `JavaScript` 技能词、以及联系方式换行出现孤立前置 `|`；修复解析与清洗同源逻辑、重构联系胶囊与 `+N` 关键词溢出徽章，升级契约并补回归单测 |
