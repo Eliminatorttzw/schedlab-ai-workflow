@@ -3,11 +3,13 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 describe('Engineering Contract Guardrails', () => {
-  it('declares core invariants in prompt_contract.md', () => {
+  it('declares FolioMark core invariants in prompt_contract.md', () => {
     const contract = readFileSync(resolve(process.cwd(), 'prompt_contract.md'), 'utf8');
-    expect(contract).toContain('时间轴守恒');
-    expect(contract).toContain('Aging');
+    expect(contract).toContain('FolioMark');
+    expect(contract).toContain('XSS');
+    expect(contract).toContain('ATS');
     expect(contract).toContain('@custom-variant dark');
+    expect(contract).toContain('--surface-inverse');
   });
 
   it('declares Tailwind CSS v4 class dark variant in src/index.css', () => {

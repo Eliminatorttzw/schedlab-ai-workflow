@@ -1,4 +1,4 @@
-# SchedLab UI Prototype & Visual Design Specification (`DESIGN.md`)
+# FolioMark UI Prototype & Visual Design Specification (`DESIGN.md`)
 
 > 对应阶段：**Stage 02 原型与设计（Human Gate 2）**
 > 视觉设计语言：**Swiss Editorial 工业编辑风（源自 `lando-editorial-ui` 设计体系）**
@@ -6,56 +6,32 @@
 
 ---
 
-## 1. 视觉世界观与工业编辑风定位
+## 1. 产品定位与视觉世界观
 
-不同于常规卡片堆砌的 SaaS 仪表盘，**SchedLab** 借鉴瑞士平面设计与赛车遥测仪（Telemetry Oscilloscope）的视觉语言，将 CPU 进程调度器的时间轴推演呈现为一台高对比、零冗余阴影的精密工业仪器：
+**FolioMark** 是一款面向计算机专业学生与软件工程师的**实际落地型 Markdown 简历即时排版与 ATS 规范体检工作台**。界面分为两大视觉层次：
 
-1. **纸感浅底与深碳锚点交替**：
-   - 避免刺眼的纯白 `#FFFFFF`，默认采用 **`swiss-vermilion`** 预设：新闻暖纸 `#FAF3E1` / 暖骨白 `#EFE8DD` × 印刷碳黑 `#222222` × 国际朱红 `#FF6D1F`。
-   - 支持一键切换 **`cyber-cyan`** 科技配色：冷瓷白 `#F7FAFC` / 淡灰蓝 `#E9EFF3` × 午夜蓝 `#0B132B` × 电光冰青 `#5BC0BE`。
-   - 支持浅纸（Light Paper）与深碳（Dark Editorial，`<html class="dark">`）双主题模式，深色模式下自动切换深碳/午夜蓝画布与高对比浅墨。
-2. **地形等高线暗纹（Topographic Backdrop）**：
-   - 底层画布铺设极低透明度的内联 SVG 地形等高线（浅色底 `opacity: 0.06`，深色底自动反色 `opacity: 0.055`），串联顶部导航与工作台。
-3. **扁平零廉价阴影原则**：
-   - 全站摒弃模糊大投影，层级完全依赖色块明暗反差、`1px–1.5px` 极细工业描边、SVG 斜角切口卡（Chamfered Notch Card）以及强调色焦点描边建立。
+1. **工作台外壳（Swiss Editorial 双配色 & 双主题）**：
+   - 默认 **`swiss-vermilion`**：新闻暖纸 `#FAF3E1` / 骨白 `#EFE8DD` × 印刷碳黑 `#222222` × 国际朱红 `#FF6D1F`，铺设极低透明度地形等高线 SVG 暗纹。
+   - 支持一键切换 **`cyber-cyan`** 科技配色（冷瓷白 × 午夜蓝 `#0B132B` × 电光冰青 `#5BC0BE`）与深色工作台模式（`<html class="dark">`）。
+   - 全站摒弃廉价模糊阴影，使用 `1px–1.5px` 极细工业线条、SVG 斜角切口卡（Chamfered Notch Card）与垂直滚字主按钮（`.ln-btn`）。
+2. **A4 实时简历纸面（Print-True Paper Canvas）**：
+   - 无论工作台处于浅色还是深色模式，右侧 A4 简历预览纸面始终保持真实纸质印刷对比度（纯白纸面 `#FFFFFF` + 高对比黑墨 + 模板点缀色），保证浏览器 **导出 / 打印 PDF（`@media print`）100% 所见即所得**。
 
 ---
 
-## 2. 排版与字阶系统
+## 2. 3 套实用级简历排版模板
 
-- **双字体同行戏剧混排（Display Mixed-Font）**：
-  - 品牌字标与区块主标题采用 **高对比杂志衬线（`Instrument Serif`） × 紧缩粗黑无衬线（`Barlow Condensed` 700/800）** 同行混排，例如 `SCHED`（斜体衬线）+ `LAB`（紧缩粗黑无衬线）。
-  - 英文眉标（Eyebrow）采用 `IBM Plex Mono` `10px–11px` 全大写、宽字距 `0.12em`。
-- **数据与正文排版**：
-  - 正文与中文界面：`Inter`, `"PingFang SC"`, `"Microsoft YaHei"`, `system-ui, sans-serif`。
-  - 所有甘特图刻度、等待/周转/响应时间、CPU 利用率、上下文切换数与表格数值：强制使用 `IBM Plex Mono` + `font-variant-numeric: tabular-nums`。
-
----
-
-## 3. 核心交互与组件结构
-
-1. **顶部悬浮双态导航栏（`HeaderBar`）**
-   - 左侧：双字体品牌字标 + `CPU TELEMETRY · AI-NATIVE SE` 眉标。
-   - 中央：模式切换器（**单策略实验** / **双策略同屏对比**）。
-   - 右侧：配色切换（`Swiss Vermilion` / `Cyber Cyan`）、浅/深双主题切换、复制 `#workload=...` 分享链接按钮（垂直滚字微交互 `.ln-btn`）。
-2. **策略与工作负载控制甲板（`ControlDeck`）**
-   - 调度策略选项卡：`FCFS` / `SJF` / `SRTF` / `RR` / `Priority`。
-   - 动态条件参数条：选中 `RR` 时显示 `Quantum` 滑块（1–8）；选中 `Priority` 时显示 `抢占开关` 与 `Aging 老化周期` 控制。
-   - 经典操作系统场景预设一键载入：`护航效应 (Convoy)`、`饥饿陷阱 (Starvation)`、`短突发混合 (Mixed)`、`随机种子 (Seeded)`。
-3. **实时甘特图示波器（`GanttOscilloscope`）**
-   - 按 `makespan` 等比例渲染每个 `TimelineSlice`（标注进程 ID、起止刻度与抢占切口标记），空闲片采用斜线工业底纹标示 `IDLE`。
-   - 顶部悬浮红色/冰青色 **Playhead 扫描线**，同步高亮当前 `currentTick` 正在执行的进程与实时 **Ready Queue（就绪队列）**、**Completed（已完成）** 胶囊。
-   - 底部精密回放控制条：播放/暂停（`Space`）、步退（`←`）、步进（`→`）、重置、回放速度切换与时间轴拖动滑块。
-4. **SVG 切角核心指标卡组（`NotchMetricsGrid`）**
-   - 6 项关键 KPI（平均等待时间、平均周转时间、平均响应时间、CPU 利用率、上下文切换、Jain 公平指数），采用 `vector-effect="non-scaling-stroke"` SVG 切角边框，右下角切口内嵌单位与状态标签。
-5. **可编辑进程工作负载表（`WorkloadTable`）**
-   - 行内编辑每个进程的 `Arrival`、`Burst`、`Priority`，支持一键新增/删除进程，右侧同步显示该进程的 `Completion / Turnaround / Waiting / Response` 实测值。
+| 模板 ID | 风格名称 | 适用场景 | 排版特征 |
+| :--- | :--- | :--- | :--- |
+| **`swiss-editorial`** | 瑞士编辑风 | 前端 / 产品工程 / 设计技术岗 | 顶部左对齐粗黑大姓名 + 细分割线 + 朱红/靛蓝分节眉标 + 宽松行距呼吸感 |
+| **`classic-academic`** | 经典学术保研风 | 保研夏令营 / 研究生申请 / 传统大厂 | 居中衬线体姓名 + 经典双横线表头 + 正式严谨学术层级 |
+| **`tech-compact`** | 极客高密度一页版 | 后端 / AI 工程 / 多项目实习简历 | 紧凑单页信息密度、左栏式紧凑眉标、代码风格技术标签胶囊 |
 
 ---
 
-## 4. 无障碍与交付自检基线
+## 3. 核心交互工作流
 
-- 顶层 `src/index.css` 声明 `@custom-variant dark (&:where(.dark, .dark *));`。
-- 浅色暖纸、深色碳黑与 `cyber-cyan` 配色下，主文本、徽章及主 CTA 按钮对比度均 ≥ WCAG AA（4.5:1）。
-- 原生 `<select>` / `<input>` 在深色模式下使用明确背景与前景色，避免系统默认白底隐身。
-- 所有动画遵循 `@media (prefers-reduced-motion: reduce)` 降级。
+1. **顶部工具栏（`HeaderBar`）**：`FOLIO`（斜体衬线）+ `MARK`（粗黑紧缩无衬线）字标、3 套模板切换、配色与暗色主题切换、下载 `.md`、复制 `#resume=...` 分享链接、主 CTA **导出 A4 PDF**。
+2. **左侧 Markdown 编辑器（`MarkdownEditorPane`）**：一键切换 3 套真实中文求职/保研简历预设、快捷语法插入条（插入项目经历/量化指标/加粗/代码标签/分节）、实时字数统计、自动保存 `localStorage`。
+3. **右侧实时 A4 预览纸面（`ResumePreviewPaper`）**：纯 React 安全渲染 `ResumeDocument` 与 `InlineToken[]`（零 `dangerouslySetInnerHTML`），即时反映每一次按键与模板切换。
+4. **ATS 简历规范体检仪表盘（`AtsAuditPanel`）**：SVG 切角总分卡（0–100 + S/A/B/C 等级）、6 项规范体检细则、自动提取的技术栈关键词胶囊、量化 bullet 占比进度条与逐条可执行修改建议。
