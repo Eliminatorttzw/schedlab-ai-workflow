@@ -1,10 +1,10 @@
-<mxfile host="app.diagrams.net" modified="2026-12-21T02:40:00.000Z" agent="SchedLab" version="24.7.17" type="device">
-  <diagram id="schedlab-workflow" name="AI-Native SE Workflow">
+<mxfile host="app.diagrams.net" modified="2026-12-27T13:40:00.000Z" agent="FolioMark" version="24.7.17" type="device">
+  <diagram id="foliomark-workflow" name="AI-Native SE Workflow">
     <mxGraphModel dx="1320" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="SchedLab — AI 原生五阶段人机协同软件工程工作流" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#222222;fontColor=#FAF3E1;fontStyle=1;fontSize=16;align=left;spacingLeft=16;" vertex="1" parent="1">
+        <mxCell id="title" value="FolioMark — AI 原生五阶段人机协同软件工程工作流" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#222222;fontColor=#FAF3E1;fontStyle=1;fontSize=16;align=left;spacingLeft=16;" vertex="1" parent="1">
           <mxGeometry x="20" y="16" width="1240" height="48" as="geometry" />
         </mxCell>
         <mxCell id="lane-human" value="人类工程师&#xa;审核 / 决策点" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=120;fillColor=#FFF3EB;strokeColor=#222222;fontStyle=1;fontColor=#D94E0F;" vertex="1" parent="1">
@@ -13,7 +13,7 @@
         <mxCell id="gate1" value="[GATE 1] 需求拆解与契约签收&#xa;Schema · Given-When-Then" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF3E1;strokeColor=#D94E0F;strokeWidth=2;fontStyle=1;" vertex="1" parent="lane-human">
           <mxGeometry x="150" y="30" width="190" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="gate2" value="[GATE 2] 原型审定与交互拍板&#xa;Swiss Editorial · Scope" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE8DD;strokeColor=#222222;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="lane-human">
+        <mxCell id="gate2" value="[GATE 2] 原型审定与排版拍板&#xa;A4 Print · Swiss Editorial" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE8DD;strokeColor=#222222;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="lane-human">
           <mxGeometry x="370" y="30" width="190" height="90" as="geometry" />
         </mxCell>
         <mxCell id="gate3" value="[GATE 3] PR 审阅与合并门禁&#xa;Diff Audit · AI Ratio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF3E1;strokeColor=#D94E0F;strokeWidth=2;fontStyle=1;" vertex="1" parent="lane-human">
@@ -22,16 +22,16 @@
         <mxCell id="lane-ai" value="AI 编程助手&#xa;契约执行层" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=120;fillColor=#FFFFFF;strokeColor=#222222;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
           <mxGeometry x="20" y="274" width="1240" height="150" as="geometry" />
         </mxCell>
-        <mxCell id="ai-contract" value="[AI] 契约结构化与不变量补全&#xa;prompt_contract.md" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.5;" vertex="1" parent="lane-ai">
+        <mxCell id="ai-contract" value="[AI] 契约结构化与安全红线&#xa;prompt_contract.md" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.5;" vertex="1" parent="lane-ai">
           <mxGeometry x="150" y="30" width="190" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="ai-proto" value="[AI] 线框原型与视觉 Token&#xa;wireframe.svg · DESIGN.md" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.5;" vertex="1" parent="lane-ai">
+        <mxCell id="ai-proto" value="[AI] 线框原型与 A4 模板规范&#xa;wireframe.svg · DESIGN.md" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.5;" vertex="1" parent="lane-ai">
           <mxGeometry x="370" y="30" width="190" height="90" as="geometry" />
         </mxCell>
         <mxCell id="ai-code" value="[AI] VS Code 契约分层编码&#xa;src/core · src/components" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.5;" vertex="1" parent="lane-ai">
           <mxGeometry x="590" y="30" width="190" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="ai-test" value="[AI] 单测生成与边界回归&#xa;Vitest · Invariant Suites" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.5;" vertex="1" parent="lane-ai">
+        <mxCell id="ai-test" value="[AI] 单测生成与安全回归&#xa;Vitest · XSS &amp; ATS Suites" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=1.5;" vertex="1" parent="lane-ai">
           <mxGeometry x="1030" y="30" width="190" height="90" as="geometry" />
         </mxCell>
         <mxCell id="lane-ci" value="GitHub &amp; CI/CD&#xa;自动化质量闭环" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=120;fillColor=#EFF4FF;strokeColor=#1D4ED8;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">

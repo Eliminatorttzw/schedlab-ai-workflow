@@ -1,10 +1,11 @@
 # Cursor / AI Assistant Global Rules (.cursorrules)
-# This file mirrors AGENTS.md and enforces prompt_contract.md as the single source of truth.
+# Enforces prompt_contract.md (v2.0.0+) for FolioMark practical Markdown resume builder & ATS workbench.
 
 1. Always read `prompt_contract.md` and `docs/prototype/DESIGN.md` before generating or modifying code.
 2. Enforce strict architectural isolation: `src/core/**` must stay 100% pure TypeScript with zero React, DOM, or browser global dependencies.
-3. UI components in `src/components/**` must delegate all scheduling simulation and metric calculations to `src/core/algorithms/index.ts` and `src/core/compare.ts`.
-4. Never use emojis as UI icons; use `lucide-react`. Always format telemetry and table metrics with `tabular-nums`.
-5. Keep Tailwind CSS v4 `@custom-variant dark (&:where(.dark, .dark *));` at the top of `src/index.css`.
-6. Follow Conventional Commits (`feat|fix|docs|test|ci|chore|refactor`) and run `npm run check` before pushing any branch.
-7. Include an explicit AI contribution ratio breakdown and `Closes #<issue>` link in every Pull Request description.
+3. Never use `dangerouslySetInnerHTML` or raw HTML injection; render parsed `InlineToken[]` strictly as React elements and allow only `http:`, `https:`, and `mailto:` link protocols.
+4. UI components in `src/components/**` must delegate parsing, ATS auditing, and share encoding/decoding to `src/core/`.
+5. Never use emojis as UI icons; use `lucide-react`. Format telemetry scores and counts with `tabular-nums`.
+6. Keep Tailwind CSS v4 `@custom-variant dark (&:where(.dark, .dark *));` and dedicated `--surface-inverse` / `--ink-inverse` tokens in `src/index.css`.
+7. Follow Conventional Commits (`feat|fix|docs|test|ci|chore|refactor`) and run `npm run check` before pushing any branch.
+8. Include an explicit AI contribution ratio breakdown and `Closes #<issue>` link in every Pull Request description.
