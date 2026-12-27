@@ -54,4 +54,16 @@ test@example.com | 138-0000-0000
     expect(lenCheck.passed).toBe(false);
     expect(lenCheck.detail).toContain('溢出');
   });
+
+  it('never counts blocked javascript: XSS protocols as legitimate JavaScript tech keywords (v2.1.0 regression)', () => {
+    const xssResume = `# 安全测试
+test@example.com | 138-0000-0000
+## 项目经历
+### 后端服务 | 2026
+- 使用 \`Go\` 实现接口，忽略 [恶意链接](javascript:alert(1))。`;
+
+    const report = auditResume(parseResumeMarkdown(xssResume));
+    expect(report.detectedKeywords).toContain('Go');
+    expect(report.detectedKeywords).not.toContain('JavaScript');
+  });
 });

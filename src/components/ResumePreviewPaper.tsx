@@ -91,7 +91,7 @@ export function ResumePreviewPaper({ doc, template }: ResumePreviewPaperProps) {
       <div className="flex-1 overflow-auto p-4 sm:p-5">
         <article
           id="resume-paper-sheet"
-          className={`mx-auto w-full max-w-[794px] border border-neutral-300 bg-white text-neutral-900 ${
+          className={`mx-auto min-h-[760px] w-full max-w-[794px] border border-neutral-300 bg-white text-neutral-900 ${
             isCompact ? 'p-6 text-[12px] leading-[1.48]' : 'p-8 text-[13px] leading-[1.6]'
           }`}
         >
@@ -129,14 +129,16 @@ export function ResumePreviewPaper({ doc, template }: ResumePreviewPaperProps) {
 
             {doc.contacts.length > 0 && (
               <div
-                className={`font-mono-num mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-neutral-600 ${
+                className={`font-mono-num mt-2.5 flex flex-wrap gap-1.5 text-[10.5px] text-neutral-700 ${
                   isAcademic ? 'justify-center' : 'justify-start'
                 }`}
               >
                 {doc.contacts.map((contact, idx) => (
-                  <span key={idx} className="inline-flex items-center gap-3">
-                    {idx > 0 && <span className="text-neutral-300">|</span>}
-                    <span>{contact}</span>
+                  <span
+                    key={idx}
+                    className="inline-flex items-center border border-neutral-200 bg-neutral-50 px-2 py-0.5"
+                  >
+                    {contact}
                   </span>
                 ))}
               </div>

@@ -163,19 +163,34 @@ export function AtsAuditPanel({ doc, report }: AtsAuditPanelProps) {
 
           <div className="mt-2 flex flex-wrap gap-1.5">
             {report.detectedKeywords.length > 0 ? (
-              report.detectedKeywords.slice(0, 8).map((kw) => (
-                <span
-                  key={kw}
-                  className="font-mono-num border px-1.5 py-0.5 text-[10px] font-medium"
-                  style={{
-                    backgroundColor: 'var(--surface-bone)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--ink-primary)',
-                  }}
-                >
-                  {kw}
-                </span>
-              ))
+              <>
+                {report.detectedKeywords.slice(0, 7).map((kw) => (
+                  <span
+                    key={kw}
+                    className="font-mono-num border px-1.5 py-0.5 text-[10px] font-medium"
+                    style={{
+                      backgroundColor: 'var(--surface-bone)',
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--ink-primary)',
+                    }}
+                  >
+                    {kw}
+                  </span>
+                ))}
+                {report.detectedKeywords.length > 7 && (
+                  <span
+                    className="font-mono-num border px-1.5 py-0.5 text-[10px] font-bold"
+                    style={{
+                      backgroundColor: 'var(--surface-inverse)',
+                      borderColor: 'var(--surface-inverse)',
+                      color: 'var(--ink-inverse)',
+                    }}
+                    title={report.detectedKeywords.slice(7).join(', ')}
+                  >
+                    +{report.detectedKeywords.length - 7}
+                  </span>
+                )}
+              </>
             ) : (
               <span className="text-xs" style={{ color: 'var(--ink-muted)' }}>
                 暂未检测到主流技术栈词条

@@ -1,5 +1,4 @@
 import { Check, Download, Moon, Palette, Printer, Share2, Sun } from 'lucide-react';
-import { motion } from 'motion/react';
 import {
   RESUME_TEMPLATE_IDS,
   RESUME_TEMPLATE_META,
@@ -89,20 +88,20 @@ export function HeaderBar({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onTemplateChange(tplId)}
-                className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
-                style={{
-                  color: active ? 'var(--ink-inverse)' : 'var(--ink-primary)',
-                }}
+                className="flex cursor-pointer items-center gap-1.5 rounded-xs px-3 py-1.5 text-xs font-semibold"
+                style={
+                  active
+                    ? {
+                        backgroundColor: 'var(--surface-inverse)',
+                        color: 'var(--ink-inverse)',
+                      }
+                    : {
+                        backgroundColor: 'transparent',
+                        color: 'var(--ink-primary)',
+                      }
+                }
               >
-                {active && (
-                  <motion.span
-                    layoutId="template-indicator"
-                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                    className="absolute inset-0 rounded-xs"
-                    style={{ backgroundColor: 'var(--surface-inverse)' }}
-                  />
-                )}
-                <span className="relative z-10">{meta.label}</span>
+                <span>{meta.label}</span>
               </button>
             );
           })}
