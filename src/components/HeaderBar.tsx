@@ -1,127 +1,115 @@
-import { Check, Columns2, Moon, Palette, Share2, SlidersHorizontal, Sun } from 'lucide-react';
+import { Check, Download, Moon, Palette, Printer, Share2, Sun } from 'lucide-react';
 import { motion } from 'motion/react';
+import {
+  RESUME_TEMPLATE_IDS,
+  RESUME_TEMPLATE_META,
+  type ResumeTemplateId,
+} from '../core/resume/types';
 
-export type WorkspaceMode = 'single' | 'compare';
 export type PaletteId = 'swiss-vermilion' | 'cyber-cyan';
 
 interface HeaderBarProps {
-  mode: WorkspaceMode;
-  onModeChange: (mode: WorkspaceMode) => void;
+  template: ResumeTemplateId;
+  onTemplateChange: (tpl: ResumeTemplateId) => void;
   palette: PaletteId;
   onTogglePalette: () => void;
   darkMode: boolean;
   onToggleDark: () => void;
-  onCopyShareLink?: () => void;
-  copied?: boolean;
-  compareAvailable?: boolean;
+  onExportMarkdown: () => void;
+  onCopyShareLink: () => void;
+  copied: boolean;
+  onPrintPdf: () => void;
 }
 
 export function HeaderBar({
-  mode,
-  onModeChange,
+  template,
+  onTemplateChange,
   palette,
   onTogglePalette,
   darkMode,
   onToggleDark,
+  onExportMarkdown,
   onCopyShareLink,
-  copied = false,
-  compareAvailable = false,
+  copied,
+  onPrintPdf,
 }: HeaderBarProps) {
   return (
     <header
-      className="sticky top-0 z-30 border-b"
+      className="no-print sticky top-0 z-30 border-b"
       style={{
         backgroundColor: 'var(--surface-bone)',
         borderColor: 'var(--border-subtle)',
       }}
     >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        {/* Mixed-font Editorial Brand Mark */}
+        {/* Mixed-Font Editorial Brand Mark */}
         <div className="flex items-baseline gap-3">
           <div className="flex items-baseline leading-none select-none">
             <span
               className="font-display-serif text-2xl italic tracking-tight sm:text-3xl"
               style={{ color: 'var(--color-accent-strong)' }}
             >
-              SCHED
+              FOLIO
             </span>
             <span
               className="font-display-sans text-2xl font-extrabold tracking-tight uppercase sm:text-3xl"
               style={{ color: 'var(--ink-primary)' }}
             >
-              LAB
+              MARK
             </span>
           </div>
           <span
-            className="font-mono-num hidden border-l pl-3 text-[10px] font-medium tracking-[0.16em] uppercase md:inline-block"
+            className="font-mono-num hidden border-l pl-3 text-[10px] font-medium tracking-[0.16em] uppercase lg:inline-block"
             style={{
               color: 'var(--ink-muted)',
               borderColor: 'var(--border-subtle)',
             }}
           >
-            CPU Telemetry · AI-Native SE
+            Markdown Resume &amp; ATS Workbench
           </span>
         </div>
 
-        {/* Mode Switcher */}
+        {/* 3 Print-Ready Resume Template Switcher */}
         <div
           role="tablist"
-          aria-label="实验模式切换"
+          aria-label="简历排版模板切换"
           className="flex items-center rounded border p-0.5"
           style={{
             backgroundColor: 'var(--surface-paper)',
             borderColor: 'var(--border-strong)',
           }}
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'single'}
-            onClick={() => onModeChange('single')}
-            className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
-            style={{
-              color: mode === 'single' ? 'var(--ink-inverse)' : 'var(--ink-primary)',
-            }}
-          >
-            {mode === 'single' && (
-              <motion.span
-                layoutId="mode-indicator"
-                transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                className="absolute inset-0 rounded-xs"
-                style={{ backgroundColor: 'var(--surface-inverse)' }}
-              />
-            )}
-            <SlidersHorizontal className="relative z-10 h-3.5 w-3.5" strokeWidth={1.85} />
-            <span className="relative z-10">单策略实验</span>
-          </button>
-
-          {compareAvailable && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'compare'}
-              onClick={() => onModeChange('compare')}
-              className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
-              style={{
-                color: mode === 'compare' ? 'var(--ink-inverse)' : 'var(--ink-primary)',
-              }}
-            >
-              {mode === 'compare' && (
-                <motion.span
-                  layoutId="mode-indicator"
-                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                  className="absolute inset-0 rounded-xs"
-                  style={{ backgroundColor: 'var(--surface-inverse)' }}
-                />
-              )}
-              <Columns2 className="relative z-10 h-3.5 w-3.5" strokeWidth={1.85} />
-              <span className="relative z-10">双策略同屏对比</span>
-            </button>
-          )}
+          {RESUME_TEMPLATE_IDS.map((tplId) => {
+            const meta = RESUME_TEMPLATE_META[tplId];
+            const active = template === tplId;
+            return (
+              <button
+                key={tplId}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onTemplateChange(tplId)}
+                className="relative flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
+                style={{
+                  color: active ? 'var(--ink-inverse)' : 'var(--ink-primary)',
+                }}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="template-indicator"
+                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                    className="absolute inset-0 rounded-xs"
+                    style={{ backgroundColor: 'var(--surface-inverse)' }}
+                  />
+                )}
+                <span className="relative z-10">{meta.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Right Controls */}
-        <div className="flex items-center gap-2">
+        {/* Utility & Export Controls */}
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={onTogglePalette}
@@ -157,26 +145,54 @@ export function HeaderBar({
             )}
           </button>
 
-          {onCopyShareLink && (
-            <button
-              type="button"
-              onClick={onCopyShareLink}
-              className="ln-btn"
-              aria-label="复制当前实验配置链接"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  <span>COPIED</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="h-3.5 w-3.5" strokeWidth={2} />
-                  <span className="ln-btn-text">SHARE URL</span>
-                </>
-              )}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onExportMarkdown}
+            aria-label="导出 Markdown 源文件"
+            className="font-mono-num flex h-9 cursor-pointer items-center gap-1.5 rounded border px-2.5 text-[11px] font-semibold uppercase hover:opacity-90"
+            style={{
+              backgroundColor: 'var(--surface-paper)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            <Download className="h-3.5 w-3.5" strokeWidth={1.85} />
+            <span className="hidden md:inline">.MD</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onCopyShareLink}
+            aria-label="复制当前简历分享链接"
+            className="font-mono-num flex h-9 cursor-pointer items-center gap-1.5 rounded border px-2.5 text-[11px] font-semibold uppercase hover:opacity-90"
+            style={{
+              backgroundColor: 'var(--surface-paper)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
+                <span>COPIED</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="h-3.5 w-3.5" strokeWidth={1.85} />
+                <span className="hidden md:inline">SHARE</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onPrintPdf}
+            className="ln-btn"
+            aria-label="导出或打印纯净 A4 PDF 简历"
+          >
+            <Printer className="h-3.5 w-3.5" strokeWidth={2.1} />
+            <span className="ln-btn-text">EXPORT A4 PDF</span>
+          </button>
         </div>
       </div>
     </header>
