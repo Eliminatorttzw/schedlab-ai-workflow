@@ -4,6 +4,7 @@
 [![Deploy to GitHub Pages](https://github.com/Eliminatorttzw/schedlab-ai-workflow/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Eliminatorttzw/schedlab-ai-workflow/actions/workflows/deploy-pages.yml)
 
 > **在线体验（GitHub Pages）**：[https://eliminatorttzw.github.io/schedlab-ai-workflow/](https://eliminatorttzw.github.io/schedlab-ai-workflow/)
+> **在线课堂演示（8 页宽屏 HTML）**：[https://eliminatorttzw.github.io/schedlab-ai-workflow/presentation.html](https://eliminatorttzw.github.io/schedlab-ai-workflow/presentation.html)
 > **契约追踪（Issues & Milestones）**：[Issues](https://github.com/Eliminatorttzw/schedlab-ai-workflow/issues?q=is%3Aissue) · [Milestones](https://github.com/Eliminatorttzw/schedlab-ai-workflow/milestones?state=closed)
 
 本项目是软件工程课程大作业《AI 原生时代的软件开发工作流构建与实践》的完整落地实践。项目围绕一套**契约驱动、人机边界清晰的五阶段 AI 原生开发工作流**，落地开发了一款面向学生与开发者的实用 Web 工具——**FolioMark（Markdown 简历即时排版与 ATS 规范体检工作台）**，在公开 GitHub 仓库中完整打通需求契约、原型设计、分层编码、特性分支 PR、GitHub Actions 质量门禁与 GitHub Pages 自动上线的全链路闭环。
@@ -67,6 +68,7 @@
 | [#17](https://github.com/Eliminatorttzw/schedlab-ai-workflow/pull/17) | `feat/foliomark-core` | Closes #13 | 纯 TS Markdown 简历解析器（XSS 白名单）、6 维度 ATS 体检与 UTF-8 分享内核及 4 套单测 | ~86% | Pass |
 | [#18](https://github.com/Eliminatorttzw/schedlab-ai-workflow/pull/18) | `feat/foliomark-ui` | Closes #14 | 双栏实时编辑与 3 套打印级 A4 模板 + 真机 XSS/ATS 语料脱节排雷与契约演进 `v2.1.0` | ~82% | Pass |
 | [#19](https://github.com/Eliminatorttzw/schedlab-ai-workflow/pull/19) | `docs/foliomark-release` | Closes #15 | GitHub Pages 线上 3 模板高清实测截图、终版 README 与反思报告 `docs/Reflection.md` | ~78% | Pass |
+| [#21](https://github.com/Eliminatorttzw/schedlab-ai-workflow/pull/21) | `docs/presentation-and-sync` | Closes #20 | 同步 8 页宽屏投屏演示 HTML、重构深度讲解稿、验收文档与 Pages 演示页自动发布 | ~75% | Pass |
 
 > *注：本仓库前期底座建设与 CI 门禁配置由 PR `#6`（Closes `#1`）奠定，后续在 PR `#16`–`#19` 中将任务三完整升级替换为实际落地工具 FolioMark 并同步全部契约与文档。*
 
@@ -97,3 +99,4 @@ npm run test:coverage
 3. **原型与设计规范**：[wireframe.svg](docs/prototype/wireframe.svg) · [DESIGN.md](docs/prototype/DESIGN.md)
 4. **应用源码与单元测试**：`src/`（`src/core/resume/` + `src/components/`）· `tests/`（6 个测试文件、15 项单元测试，核心覆盖率 **97.58%**）
 5. **反思与总结报告**：[docs/Reflection.md](docs/Reflection.md)
+6. **课程汇报与验收配套**：[8 页宽屏投屏演示 HTML](docs/presentation/foliomark-presentation.html)（[在线访问](https://eliminatorttzw.github.io/schedlab-ai-workflow/presentation.html)）· [深度汇报讲解稿](docs/presentation/foliomark-speech-script.md) · [验收清单](docs/ACCEPTANCE.md)
