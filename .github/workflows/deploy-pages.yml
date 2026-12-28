@@ -1,4 +1,4 @@
-name: Deploy SchedLab to GitHub Pages
+name: Deploy FolioMark to GitHub Pages
 
 on:
   push:
@@ -35,6 +35,9 @@ jobs:
         env:
           VITE_BASE_PATH: /schedlab-ai-workflow/
         run: npm run build
+
+      - name: Copy classroom presentation deck into Pages bundle
+        run: cp docs/presentation/foliomark-presentation.html dist/presentation.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
